@@ -310,6 +310,47 @@ nav{gap:1.8vw;font-size:14px}
 @media(max-width:365px){header .brand{font-size:16px}.hero h1{font-size:43px}.hero{min-height:615px}.hero p{font-size:14px}.hero .links{margin-top:14px}}
 
 @media(max-width:760px){#send{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));width:100%;box-shadow:0 6px 24px #111b}#booking .tabs{margin-block:14px}#booking.space{margin-top:15px}#booking .line{margin:12px 0}}
+/* Form pages have their own content width, independent of the full-page gutters. */
+@media (min-width:761px){
+  .page.wrap.narrow {
+    width: min(90%, 800px);
+    max-width: none;
+    padding: clamp(105px, 13vh, 136px) 0 72px;
+    margin-inline: auto;
+  }
+  .page.wrap.narrow:has(#booking) {width:min(90%, 1000px)}
+  .page.wrap.narrow h1 {font-size:clamp(42px, 3.55vw, 60px);margin-bottom:26px}
+  .page.wrap.narrow .sub{margin-bottom:18px}
+  .page.wrap.narrow .box{padding:clamp(24px, 2.4vw, 40px)}
+  .page.wrap.narrow .box label{display:block;min-width:0}
+  .page.wrap.narrow .box select,.page.wrap.narrow .box input,.page.wrap.narrow .box textarea{max-width:100%;display:block}
+  .page.wrap.narrow .box .row{flex-wrap:wrap}
+  .page.wrap.narrow .box .row b{overflow-wrap:anywhere}
+  .page.wrap.narrow .box .row b:last-child{white-space:nowrap}
+  .page.wrap.narrow .item{flex-wrap:wrap;overflow-wrap:anywhere}
+  .page.wrap.narrow p{max-width: 60ch;overflow-wrap:anywhere}
+  #booking{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(28px,3vw,56px);align-items:start;margin-top:25px}
+  #booking label:first-child{grid-area:1/1}
+  #booking #fee{grid-area:2/1;min-height:26px;margin:0;font-size:15px}
+  #booking select,#booking textarea{margin:8px 0 0}
+  #booking:has(#wish) label:nth-of-type(2){grid-area:3/1}
+  #booking #wish{min-height:132px;resize:vertical;line-height:1.55}
+  #booking:has(#wish)>.group{grid-area:1/2/4/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px;align-self:start}
+  #booking .group .look{width:100%;grid-row:2}
+  #booking .group small{color:inherit;font-size:16px;grid-row:1}
+  #booking:has(#wish)>small{grid-area:1/2/4/3;line-height:1.45;margin-top:calc(50% + 34px);align-self:start}
+  #booking:has(#day) label:nth-of-type(2){grid-area:1/2}
+  #booking .slotlabel{grid-area:3/1/4/-1;margin:6px 0 10px}
+  #booking #slots{grid-area:4/1/5/-1;margin:0;gap:12px}
+  #booking #slots .btn{min-width:96px;font-size:15px}
+  #booking .line{grid-area:5/1/6/-1;margin:24px 0 20px}
+  #booking .notice{grid-area:6/1;margin:0;padding:0;background:transparent;overflow-wrap:anywhere;font-size:16px;align-self:center}
+  #booking #send{grid-area:6/2;justify-self:end;min-height:52px;padding-inline:30px;align-self:center}
+  .box:has(#askfirst)>br{display:none}
+  #askfirst{display:block;margin:14px 0 0 auto}
+}
+
+
 </style>
 <header></header><main></main><footer class="row"><a class="brand" href="#home">Валерия Глухова</a><div class="group"><a href="#help">Поддержка</a><a href="#admin">Админка · демо</a><button onclick="resetDemo()">Сбросить демо</button></div><small>Макет · Фото, цены и уроки для примера</small></footer><dialog></dialog>
 <script>
@@ -388,7 +429,7 @@ function booking(i=-1,consult=false,move=-1){
  const dates=Array.from({length:6},(_,k)=>{let d=new Date();d.setDate(d.getDate()+1+k);return d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})});
  main.innerHTML=`<section class="page wrap narrow"><a class="sub" href="#services">← Услуги в Ижевске</a><h1>${move>=0?'Перенести визит':consult?'Консультация':'Запись в Ижевске'}</h1>
  <div class="box"><small>Демо · Заявка останется только в этом браузере</small><form id="booking" class="space"><label>Выберите услугу<select id="sel" ${move>=0?'disabled':''} required><option value="" ${i===-1?'selected':''} ${consult?'':'disabled'}>${consult?'Нужна помощь с выбором':'Выберите из списка'}</option>${services.map((s,k)=>`<option value="${k}" ${i===k?'selected':''}>${s[0]}</option>`).join('')}</select></label><p id="fee"></p>
- ${consult?`<label>Что хочется изменить?<textarea id="wish" maxlength="300" required>Хочу подобрать оттенок и понять, сколько будет стоить работа.</textarea></label><div class="group"><small>Сейчас</small><div class="look r0 original"></div><small>Хочу</small><div class="look r0"></div></div><small>Показаны примеры фотографий. Загружать свои не нужно.</small>`:`<label>Дата визита<select id="day">${dates.map(d=>'<option>'+d+'</option>').join('')}</select></label>Свободное время по Ижевску<div class="group tabs" id="slots"></div>`}
+ ${consult?`<label>Что хочется изменить?<textarea id="wish" maxlength="300" required>Хочу подобрать оттенок и понять, сколько будет стоить работа.</textarea></label><div class="group"><small>Сейчас</small><div class="look r0 original"></div><small>Хочу</small><div class="look r0"></div></div><small>Показаны примеры фотографий. Загружать свои не нужно.</small>`:`<label>Дата визита<select id="day">${dates.map(d=>'<option>'+d+'</option>').join('')}</select></label><span class="slotlabel">Свободное время по Ижевску</span><div class="group tabs" id="slots"></div>`}
  <div class="line"></div><div class="notice">Алина · demo@example.com<br><small>Тестовые контактные данные</small></div>
  <button id="send" class="btn primary">${move>=0?'Изменить время':consult?'Отправить заявку':'Подтвердить запись'}</button></form>
  ${!consult&&move<0?'<br><button class="link" id="askfirst">Сначала обсудить с мастером</button>':''}</div></section>`;
